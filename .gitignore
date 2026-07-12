@@ -1,0 +1,20 @@
+# runtime data — real financial data never enters git
+data/
+raw/
+*.db
+*.db-*
+*.sqlite
+
+# secrets & sessions
+.env
+.env.*
+!.env.example
+.auth/
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# os
+.DS_Store
