@@ -1,0 +1,40 @@
+# Legacy SQLite取込はmain fileのcopyではなくWAL一貫snapshotを正本化する
+
+- 日付: 2026-07-13
+- 領域: asset-lakehouse/mf-legacy migration
+- 種別: architecture
+
+## 問題
+旧MoneyForward SQLiteはcommit済みrowを`moneyforward.db-wal`だけに保持し得る。main fileだけをhash保存してparseすると履歴を欠落させ、元DBを直接parseしてmain fileだけをrawに残すと再現不能になる。同時に、旧インポーターはasset accountをtypeだけで同一視していたため、新しいtype+name identityを同じStoreへ追加すると残高を二重計上し得た。
+
+## 試して駄目だった道
+- main DB bytesだけをcontent-addressしてcopyする案: WAL上のcommit済みtransaction/assetsがrawとparse結果から消える。
+- DB/WAL/SHMを個別copyする案: copy時点を跨ぐ更新への整合性、replayに必要なsidecar管理、bundle identityが複雑になる。
+- 旧`mf-legacy:asset:<type>`と新identityを併存させる案: 同じ残高を両accountが保持し、networthが静かに二重計上される。
+- publish済みpathnameを検証後に再openしてparseする案: 検証とopenの間にsymlink/別fileへ置換でき、hash名とStore内容が食い違う。
+- source IDが同じなら無条件に既存行とみなす案: 別lineageや同一batch内のID再利用で異なる明細を静かに捨てる。
+
+## 効いたアプローチ
+sourceをread-onlyで開き、SQLite自身の`VACUUM INTO`でWALを含むcommit済みviewのnormalized snapshotをraw内tempへ生成した。snapshot bytesをSHA-256 filenameへno-clobber hard-link publishし、publish元のprivate tempをparse完了まで保持する。final rawはparse前とStore transaction内でbytesを再検証し、新規hard-linkならtempとdev/inodeも一致させる。CSVも変換せずexact bytesを同じ方式で保存する。
+
+transactionはsource id、なければ全正規化fieldのcanonical key内ordinalをdedupe keyにし、同内容の正当な複数rowを保持した。既存の新IDはaccount/sourceを含む全semantic fieldが一致するときだけno-opとし、source-id衝突は拒否する。旧type-only accountとdedupeKey導入前のtransaction IDが対象Storeにあれば自動repairせずfail-loudとした。これらのtarget検出とinstitution/account/transaction/balance書込みは単一IMMEDIATE transactionで直列化する。
+
+## なぜ効いたか
+SQLiteが一貫したread viewをsnapshotへmaterializeするため、WAL配置に依存せずraw単体で再現でき、source main/WALは書き換えない。content hash、regular-file/no-symlink確認、atomic no-clobber publishだけでは、検証後にpathnameを置換してparse bytesを差し替えるTOCTOUが残る。parse対象をprivate tempへ固定し、finalとの一致をtarget transactionの両端で検査することで、hash名・raw_ref・parse結果を同じbytesへ結び付ける。旧IDとsemantic衝突を同じtransaction内で拒否することで、検査後の並行書込みによる二重計上も防ぐ。
+
+裏づけ: post-publication symlink置換、旧CSV既定account ID、別lineageと同一batchのsource-ID semantic衝突をnegative testで再現してから修正し、targeted testで固定した。最終の全体件数と検証結果はTASK-31 evidenceを参照する。
+
+## 一般化できる原則
+WALを使うSQLiteを移行するとき、main file copyを一貫したbackupと見なさない。保存rawとparse対象を同じSQLite snapshotにし、source本体とsidecarが不変であることを検証する。
+
+content-addressed filenameを検証しただけではparse対象の同一性は保証できない。検証済みのprivate inode/handleをparseに使い、公開pathnameとの対応をcommit境界でも再検証する。
+
+既存の誤ったidentityから正しいidentityへ移る際、対応関係を証明できない自動repairは行わず、二重計上前にfail-loudする。
+
+## 追記: read-only reconciliation reference
+
+Storeへimportしない突合でも、content-addressedなSQLite main fileだけをpath指定で開く案は不十分だった。同名の`-wal/-shm`を置けば、filename digestが示すmain bytesとは異なるlogical viewをSQLiteに読ませられる。また初回hash後に同一bytesの別inodeへ交換された場合、hashだけの事後検査ではpathname交換を検出できない。
+
+参照captureは同じread-only `VACUUM INTO`を使い、公開時にprivate tempとhard-link先のinodeを一致させ、fsync後もdev/ino/size/mode/hashを再検査した。readerは`-wal/-shm`が無いregular fileを一度bytesへ固定してdigestを照合し、そのBufferをread-only SQLiteとしてdeserializeした。queryはpathnameから切り離したbytesに対して行い、終了後に元pathnameのdev/ino/size/hashとsidecar不在を再確認する。初回pin直後に同一bytesの別inodeへ交換する決定的testと、公開初回検査直後の交換testでfail-closedを固定した。
+
+一般化すると、SQLite artifactのdigestはmain bytesのidentityしか保証しない。sidecarがlogical viewを変え得るreaderではsidecarを拒否するかbundleとしてpinし、検証済みbytes/handleをquery対象にする。機密性・完全性が必要なcontent-address publicationでは、hash一致に加えて公開pathnameのinode identityを作用の前後で検査する。
