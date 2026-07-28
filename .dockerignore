@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!.dockerignore
+!package.json
+!package-lock.json
+!tsconfig.json
+!src/**
+!docker/alh-entrypoint.sh
