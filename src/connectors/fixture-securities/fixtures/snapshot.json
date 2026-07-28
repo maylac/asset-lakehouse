@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-07-12",
+  "accounts": [
+    {
+      "id": "fixture-securities:brokerage",
+      "currency": "JPY",
+      "balance": 1250000,
+      "positions": [
+        {
+          "symbol": "7203.T",
+          "name": "Fixture Motor",
+          "quantity": 100,
+          "acquisitionPrice": 2500,
+          "currentPrice": 3000
+        }
+      ]
+    }
+  ]
+}
