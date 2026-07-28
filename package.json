@@ -1,0 +1,28 @@
+{
+  "name": "asset-lakehouse",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "alh": "dist/src/cli.js",
+    "alh-mcp": "dist/src/mcp/stdio.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsx --test test/**/*.test.ts",
+    "cli": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp/stdio.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "better-sqlite3": "^12.4.1",
+    "commander": "^14.0.0",
+    "iconv-lite": "0.7.3",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

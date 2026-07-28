@@ -1,6 +1,7 @@
 # runtime data — real financial data never enters git
 data/
 raw/
+exports/
 *.db
 *.db-*
 *.sqlite
