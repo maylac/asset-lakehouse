@@ -15,6 +15,9 @@ test("production image keeps the packaged CLI path and excludes local artifacts"
   assert.match(dockerfile, /util-linux/);
   assert.match(dockerfile, /^\s*age \\$/m);
   assert.match(dockerfile, /fixture-securities\/fixtures/);
+  assert.match(dockerfile, /COPY docker\/alh-entrypoint\.sh \/usr\/local\/bin\/alh-entrypoint/);
+  assert.match(dockerfile, /chmod 0555 \/usr\/local\/bin\/alh-entrypoint/);
+  assert.doesNotMatch(dockerfile, /COPY --chmod/);
   assert.doesNotMatch(dockerfile, /playwright|chromium/i);
 
   const dockerignore = fs.readFileSync(path.join(root, ".dockerignore"), "utf8");

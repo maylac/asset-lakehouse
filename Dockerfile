@@ -31,9 +31,10 @@ COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/src/connectors/fixture-securities/fixtures \
     ./dist/src/connectors/fixture-securities/fixtures
-COPY --chmod=0555 docker/alh-entrypoint.sh /usr/local/bin/alh-entrypoint
+COPY docker/alh-entrypoint.sh /usr/local/bin/alh-entrypoint
 
 RUN mkdir -p /app/data /app/raw /app/exports /app/state \
+    && chmod 0555 /usr/local/bin/alh-entrypoint \
     && chown -R node:node /app/data /app/raw /app/exports /app/state
 
 USER node
