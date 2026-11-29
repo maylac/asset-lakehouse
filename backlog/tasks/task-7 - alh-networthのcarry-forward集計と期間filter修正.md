@@ -12,9 +12,9 @@ labels:
   - cli
 dependencies: []
 references:
-  - /Users/maylac/workspace/asset-lakehouse/docs/design.md
+  - ~/workspace/asset-lakehouse/docs/design.md
   - >-
-    /Users/maylac/workspace/mf-dashboard/docs/learnings/2026-07-13-staggered-balance-history.md
+    ~/workspace/mf-dashboard/docs/learnings/2026-07-13-staggered-balance-history.md
 modified_files:
   - src/store/repository.ts
   - src/cli.ts

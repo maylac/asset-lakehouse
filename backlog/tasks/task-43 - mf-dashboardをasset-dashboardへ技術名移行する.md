@@ -14,7 +14,7 @@ labels:
 dependencies: []
 references:
   - docs/design.md
-  - /Users/maylac/workspace/asset-dashboard
+  - ~/workspace/asset-dashboard
 priority: high
 ordinal: 42000
 ---
@@ -27,7 +27,7 @@ ordinal: 42000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 preflightで移行先不在と旧pathをcwd/runtime利用するprocessなしを確認後、dirty worktree全体が/Users/maylac/workspace/asset-dashboardへ保全され、旧directoryが残らない
+- [x] #1 preflightで移行先不在と旧pathをcwd/runtime利用するprocessなしを確認後、dirty worktree全体が~/workspace/asset-dashboardへ保全され、旧directoryが残らない
 - [x] #2 package/package-lock、AGENTS、Serena、demo env・DB・owner/table/temp prefix、tests/docs/scriptsの現行技術名がasset-dashboardで一致する
 - [x] #3 asset-lakehouse設計正本と非歴史的な現行docs/path参照がasset-dashboardへ更新され、upstream/ancestry/legacy mf-legacy・moneyforward.db・完了Backlog・past learningはallowlistとして保持される
 - [x] #4 Docker service/image alh-dashboardと表示名「家計の締め帳」、GitHub remote/repositoryは変更されない
@@ -44,7 +44,7 @@ ordinal: 42000
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-- Preflight: destination不在、旧pathをcwdに持つprocessなし、Next runtimeなしを確認。directory inode `48892292` のdirty worktree全体を `/Users/maylac/workspace/asset-dashboard` へrenameし、旧path absentを確認した。
+- Preflight: destination不在、旧pathをcwdに持つprocessなし、Next runtimeなしを確認。directory inode `48892292` のdirty worktree全体を `~/workspace/asset-dashboard` へrenameし、旧path absentを確認した。
 - Dashboard: package/package-lock、AGENTS、Serena、README、demo env/DB/owner table/sidecar/temp prefix、実装とtestsを `asset-dashboard` 契約へ統一した。表示名「家計の締め帳」、Compose service/image `alh-dashboard`、GitHub remote `https://github.com/maylac/mf-dashboard.git` は維持した。
 - Design: `docs/design.md` の現行UI・運用・local path参照を `asset-dashboard` へ更新し、上流リンク、旧repository系譜、継承スキーマ、legacy import (`data/moneyforward.db` / `mf-legacy`)、完了Backlog、past learningsを履歴allowlistとして明文化した。
 - Identifier scan: dashboardは `.git` とpast learningsを除いて旧4識別子0件。asset-lakehouseはBacklog/past learningsを除くと `docs/design.md` の明記済み履歴allowlistだけが残る。
@@ -66,7 +66,7 @@ Root independent review accepted. Re-ran dashboard 60/60 tests, lint with 0 erro
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Renamed the complete dirty dashboard worktree to /Users/maylac/workspace/asset-dashboard and migrated all active technical identifiers, demo contracts, tests, and operational references to asset-dashboard. Preserved the visible product name 家計の締め帳, Docker service/image alh-dashboard, GitHub remote/repository, legacy data/moneyforward.db, upstream ancestry, completed Backlog, and past learnings. Active identifier scans are clean outside the documented history allowlist. Dashboard and Store test, lint/type/build, audit, compose/cross-repo, diff, path, and legacy DB invariant checks passed independently. No commit, push, or deployment was performed.
+Renamed the complete dirty dashboard worktree to ~/workspace/asset-dashboard and migrated all active technical identifiers, demo contracts, tests, and operational references to asset-dashboard. Preserved the visible product name 家計の締め帳, Docker service/image alh-dashboard, GitHub remote/repository, legacy data/moneyforward.db, upstream ancestry, completed Backlog, and past learnings. Active identifier scans are clean outside the documented history allowlist. Dashboard and Store test, lint/type/build, audit, compose/cross-repo, diff, path, and legacy DB invariant checks passed independently. No commit, push, or deployment was performed.
 <!-- SECTION:FINAL_SUMMARY:END -->
 
 ## Definition of Done

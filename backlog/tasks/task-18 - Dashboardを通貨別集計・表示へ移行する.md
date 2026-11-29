@@ -14,8 +14,8 @@ labels:
 dependencies:
   - TASK-17
 references:
-  - /Users/maylac/workspace/asset-lakehouse/docs/design.md
-  - /Users/maylac/workspace/mf-dashboard/src/lib/db.ts
+  - ~/workspace/asset-lakehouse/docs/design.md
+  - ~/workspace/mf-dashboard/src/lib/db.ts
 modified_files:
   - ../mf-dashboard/src/app/globals.css
   - ../mf-dashboard/src/lib/db.ts

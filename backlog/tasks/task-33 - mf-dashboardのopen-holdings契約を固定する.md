@@ -14,7 +14,7 @@ labels:
 dependencies: []
 references:
   - docs/design.md
-  - /Users/maylac/workspace/mf-dashboard
+  - ~/workspace/mf-dashboard
 modified_files:
   - ../mf-dashboard/src/lib/db.ts
   - ../mf-dashboard/src/app/bs/page.tsx

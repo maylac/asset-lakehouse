@@ -12,8 +12,8 @@ labels:
   - security
 dependencies: []
 references:
-  - /Users/maylac/workspace/asset-lakehouse/docs/design.md
-  - /Users/maylac/workspace/mf-dashboard/src/lib/db.ts
+  - ~/workspace/asset-lakehouse/docs/design.md
+  - ~/workspace/mf-dashboard/src/lib/db.ts
 ordinal: 6000
 ---
 
