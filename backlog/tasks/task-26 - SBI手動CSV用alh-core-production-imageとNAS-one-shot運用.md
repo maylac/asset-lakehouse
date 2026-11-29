@@ -18,7 +18,7 @@ dependencies:
   - TASK-24
 references:
   - docs/design.md
-  - /Users/maylac/workspace/mf-dashboard/README.NAS.md
+  - ~/workspace/mf-dashboard/README.NAS.md
 modified_files:
   - .dockerignore
   - Dockerfile

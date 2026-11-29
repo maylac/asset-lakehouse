@@ -16,7 +16,7 @@ dependencies:
   - TASK-12
 references:
   - docs/design.md
-  - /Users/maylac/workspace/mf-dashboard/src/app/accounts/page.tsx
+  - ~/workspace/mf-dashboard/src/app/accounts/page.tsx
 modified_files:
   - ../mf-dashboard/src/lib/data.ts
   - ../mf-dashboard/src/lib/data.test.mjs

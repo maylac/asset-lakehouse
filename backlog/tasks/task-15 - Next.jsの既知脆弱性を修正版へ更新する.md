@@ -12,8 +12,8 @@ labels:
   - maintenance
 dependencies: []
 references:
-  - /Users/maylac/workspace/mf-dashboard/package.json
-  - /Users/maylac/workspace/mf-dashboard/package-lock.json
+  - ~/workspace/mf-dashboard/package.json
+  - ~/workspace/mf-dashboard/package-lock.json
 modified_files:
   - ../mf-dashboard/package.json
   - ../mf-dashboard/package-lock.json
