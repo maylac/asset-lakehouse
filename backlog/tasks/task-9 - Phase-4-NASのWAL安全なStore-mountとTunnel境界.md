@@ -13,7 +13,7 @@ labels:
   - cloudflare
 dependencies: []
 references:
-  - /Users/maylac/workspace/asset-lakehouse/docs/design.md
+  - ~/workspace/asset-lakehouse/docs/design.md
   - >-
     https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/
   - 'https://developers.cloudflare.com/cloudflare-one/access-controls/policies/'

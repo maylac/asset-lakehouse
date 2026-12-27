@@ -11,8 +11,8 @@ labels:
   - phase-4
 dependencies: []
 references:
-  - /Users/maylac/tasks/uiux-modernization/wave-a/audits/mf-dashboard-luna.md
-  - /Users/maylac/workspace/asset-lakehouse/docs/design.md
+  - ~/tasks/uiux-modernization/wave-a/audits/mf-dashboard-luna.md
+  - ~/workspace/asset-lakehouse/docs/design.md
 ordinal: 5000
 ---
 

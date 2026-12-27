@@ -32,13 +32,13 @@ docs/design.md §9。mf-dashboardのdata/moneyforward.dbとMF MEエクスポー�
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Implemented read-only mf-dashboard DB and CSV migration with deterministic transaction IDs and balance upserts. Two-pass fixture import and networth history validation passed. Evidence: /Users/maylac/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
+Implemented read-only mf-dashboard DB and CSV migration with deterministic transaction IDs and balance upserts. Two-pass fixture import and networth history validation passed. Evidence: ~/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
 
-2026-07-12 revalidation: two-pass DB/CSV idempotency fixture test passed; npm test passed (3/3, 0 fail); npx tsc --noEmit exited 0. Fresh evidence: /Users/maylac/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
+2026-07-12 revalidation: two-pass DB/CSV idempotency fixture test passed; npm test passed (3/3, 0 fail); npx tsc --noEmit exited 0. Fresh evidence: ~/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
 
-2026-07-14 revalidation: scoped store/CLI/mf-legacy tests passed 26/26, including two-pass SQLite/CSV idempotency; full suite passed 153/153 with an isolated empty Docker config because the local Docker Desktop credential helper hangs on public image metadata; npx tsc --noEmit exited 0. Evidence: /Users/maylac/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
+2026-07-14 revalidation: scoped store/CLI/mf-legacy tests passed 26/26, including two-pass SQLite/CSV idempotency; full suite passed 153/153 with an isolated empty Docker config because the local Docker Desktop credential helper hangs on public image metadata; npx tsc --noEmit exited 0. Evidence: ~/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
 
-2026-07-14 final gate: made the Docker integration test hermetic by giving only its Docker child processes a temporary empty DOCKER_CONFIG; the required unmodified command npm test now passes 153/153 with 0 failures and 0 skips. npx tsc --noEmit exits 0. Evidence: /Users/maylac/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
+2026-07-14 final gate: made the Docker integration test hermetic by giving only its Docker child processes a temporary empty DOCKER_CONFIG; the required unmodified command npm test now passes 153/153 with 0 failures and 0 skips. npx tsc --noEmit exits 0. Evidence: ~/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

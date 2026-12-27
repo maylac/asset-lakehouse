@@ -15,7 +15,7 @@ dependencies:
   - TASK-18
 references:
   - docs/design.md
-  - /Users/maylac/workspace/mf-dashboard/src/lib/data.ts
+  - ~/workspace/mf-dashboard/src/lib/data.ts
 modified_files:
   - ../mf-dashboard/src/app/bs/page.tsx
   - ../mf-dashboard/src/app/bs/AssetCharts.tsx

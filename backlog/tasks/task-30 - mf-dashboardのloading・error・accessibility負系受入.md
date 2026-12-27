@@ -15,7 +15,7 @@ labels:
 dependencies: []
 references:
   - docs/design.md
-  - /Users/maylac/workspace/mf-dashboard
+  - ~/workspace/mf-dashboard
 modified_files:
   - ../mf-dashboard/src/app/loading.tsx
   - ../mf-dashboard/src/components/RouteLoading.tsx

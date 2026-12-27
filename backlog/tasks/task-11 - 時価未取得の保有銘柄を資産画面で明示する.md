@@ -12,8 +12,8 @@ labels:
   - correctness
 dependencies: []
 references:
-  - /Users/maylac/workspace/asset-lakehouse/docs/design.md
-  - /Users/maylac/workspace/mf-dashboard/src/app/bs/page.tsx
+  - ~/workspace/asset-lakehouse/docs/design.md
+  - ~/workspace/mf-dashboard/src/app/bs/page.tsx
 ordinal: 11000
 ---
 

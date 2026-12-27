@@ -33,13 +33,13 @@ docs/design.md §6.1。commander構成。全サブコマンドに--json。sync�
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Implemented design §6.1 CLI skeleton and JSON mode on every command. Fixture CLI validation passed: help surface, balance JSON, and failure exit code. Evidence: /Users/maylac/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
+Implemented design §6.1 CLI skeleton and JSON mode on every command. Fixture CLI validation passed: help surface, balance JSON, and failure exit code. Evidence: ~/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
 
-2026-07-12 revalidation: npm test passed (3/3, 0 fail); alh sync/balance/tx/export --json emitted structured JSON; npx tsc --noEmit exited 0. Fresh evidence: /Users/maylac/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
+2026-07-12 revalidation: npm test passed (3/3, 0 fail); alh sync/balance/tx/export --json emitted structured JSON; npx tsc --noEmit exited 0. Fresh evidence: ~/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
 
-2026-07-14 revalidation: scoped store/CLI/mf-legacy tests passed 26/26; full suite passed 153/153 with an isolated empty Docker config because the local Docker Desktop credential helper hangs on public image metadata; npx tsc --noEmit exited 0. balance --json returned structured JSON and help listed sync/balance/tx/export. Evidence: /Users/maylac/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
+2026-07-14 revalidation: scoped store/CLI/mf-legacy tests passed 26/26; full suite passed 153/153 with an isolated empty Docker config because the local Docker Desktop credential helper hangs on public image metadata; npx tsc --noEmit exited 0. balance --json returned structured JSON and help listed sync/balance/tx/export. Evidence: ~/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
 
-2026-07-14 final gate: made the Docker integration test hermetic by giving only its Docker child processes a temporary empty DOCKER_CONFIG; the required unmodified command npm test now passes 153/153 with 0 failures and 0 skips. npx tsc --noEmit exits 0. Evidence: /Users/maylac/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
+2026-07-14 final gate: made the Docker integration test hermetic by giving only its Docker child processes a temporary empty DOCKER_CONFIG; the required unmodified command npm test now passes 153/153 with 0 failures and 0 skips. npx tsc --noEmit exits 0. Evidence: ~/workspace/hermes-hub/.hermes-sat/evidence/T-009/codex-final-report.md
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

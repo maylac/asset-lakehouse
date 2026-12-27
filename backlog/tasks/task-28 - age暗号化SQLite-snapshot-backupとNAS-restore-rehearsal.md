@@ -16,7 +16,7 @@ dependencies:
   - TASK-26
 references:
   - docs/design.md
-  - /Users/maylac/workspace/mf-dashboard/README.NAS.md
+  - ~/workspace/mf-dashboard/README.NAS.md
 modified_files:
   - Dockerfile
   - docs/design.md
